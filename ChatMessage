@@ -1,0 +1,20 @@
+using System.Collections.Generic;
+using System.Text.Json;
+
+namespace ChatProtocol
+{
+    public class ChatMessage
+    {
+        public string Type { get; set; } // "text", "join", "leave", "online_list", "private", "nick_taken", "init_data"
+        public string Nick { get; set; }
+        public string Text { get; set; }
+        public string Time { get; set; }
+        public string TargetNick { get; set; }
+
+        // Новое поле: используется только при типе "init_data" (для отправки истории пачкой)
+        public List<ChatMessage> History { get; set; }
+
+        public string ToJson() => JsonSerializer.Serialize(this);
+        public static ChatMessage FromJson(string json) => JsonSerializer.Deserialize<ChatMessage>(json);
+    }
+}
